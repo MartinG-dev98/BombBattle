@@ -164,6 +164,7 @@ function guestTick(dt){shk=Math.max(0,shk-dt*2.2);const k=Math.min(1,dt*24);
  for(const ms of msl){ms.x+=ms.vx*5.5*dt;ms.y+=ms.vy*5.5*dt}
  for(const b of bombs)if(b.dx||b.dy)b.k=Math.min(1,b.k+9*dt);
  parts(dt)}
+const _guestTickC=guestTick;guestTick=function(dt){_guestTickC(dt);for(const f of EX){f.t=Math.max(0,f.t-dt);if(f.k=='fb'||f.k=='lb'||f.k=='do'){f.x+=f.a*dt;f.y+=f.b*dt}}for(const e of en){if(e.ac)e.ac.t=Math.max(0,e.ac.t-dt);if(e.shr>0)e.shr-=dt;if(e.life>0)e.life-=dt}};
 /* host -> guests: the snapshot is serialized once per tick and shared; a guest whose channel is backed up is skipped this tick;
    map grids ride along only when changed, every 2 s, on a new round, on join/rejoin, or on request;
    one-shot events (sounds, bursts, damage numbers, fx) wait in a short log until each guest receives them (dropped after 1.5 s, when stale) */
