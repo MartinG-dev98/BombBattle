@@ -430,6 +430,3 @@ const _topWarnC=topWarn;topWarn=function(){_topWarnC();topTele()};
 const _spawnWaveC=spawnWave;spawnWave=function(){_spawnWaveC();if(NPL>2&&S.mode==5&&wv>=2&&wv<WL().length){const P=menc().pool,[x,y]=spots()[(wv*3)%8];if(G[y][x]!=1&&!ws.some(w=>w.x==x&&w.y==y))warn(x,y,P[R()*P.length|0],1.8)}};
 
 /* ---------- online: monster actions + effect list ride along with each snapshot ---------- */
-
-
-const _guestTickC=guestTick;guestTick=function(dt){_guestTickC(dt);for(const f of EX){f.t=Math.max(0,f.t-dt);if(f.k=='fb'||f.k=='lb'||f.k=='do'){f.x+=f.a*dt;f.y+=f.b*dt}}for(const e of en){if(e.ac)e.ac.t=Math.max(0,e.ac.t-dt);if(e.shr>0)e.shr-=dt;if(e.life>0)e.life-=dt}};
