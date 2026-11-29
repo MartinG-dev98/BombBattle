@@ -111,6 +111,9 @@ function snap(){const o={t:'s',v:2,q:++net.seq,st,rd:net.rid,el:f2(el),cdn:f2(cd
  x:txt.map(t=>[f2(t.x),f2(t.y),f2(t.t),t.s,t.c]),ev:evq,eb:evb,dm:dmq,fx:fxNew()};
  if(st=='match')o.me=[$('mt').textContent,$('ms').textContent,$('mt').style.color,$('stt').innerHTML,net.earnA||[0,0,0,0]];
  evq=[];evb=[];dmq=[];return o}
+const _snapC=snap;snap=function(){const o=_snapC();
+ o.ea=en.map(e=>e.ac||e.shr>0||e.t=='m'?[e.ac?ACN.indexOf(e.ac.k):-1,e.ac?e.ac.p:0,e.ac?f2(e.ac.t):0,e.ac?f2(e.ac.d):1,e.ac?f2(e.ac.tx):0,e.ac?f2(e.ac.ty):0,e.ac?f2(e.ac.x0):0,e.ac?f2(e.ac.y0):0,e.ac?e.ac.dx:0,e.ac?e.ac.dy:0,e.ac?e.ac.n:0,e.ac?e.ac.tid:0,f2(e.shr||0),f2(e.life||0)]:0);
+ o.ex=EX.map(f=>[f.k,f2(f.x),f2(f.y),f2(f.t),f2(f.ml),f2(f.a||0),f2(f.b||0),f.c||'',f.lx==null?-1:f.lx,f.ly==null?-1:f.ly]);o.aw=en.map(e=>e.aw>0?f2(e.aw):0);return o};
 
 /* ---- guest: apply a snapshot ---- */
 function applySnap(m){if(m.q<=net.sqr)return;net.sqr=m.q;const nr=m.rd!=net.grd;net.grd=m.rd;const np0=NPL;NPL=net.np=m.np||2;
