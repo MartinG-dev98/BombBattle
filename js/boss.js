@@ -144,5 +144,3 @@ function waveBanner(){if(!(S.mode==5||S.mode==6)||typeof wv=='undefined')return;
 /* [b7 · 2202-2205] */
 /* ===== Boss Rush random order (v4): host/local shuffles on every new run (start, rematch, restart); guests take it from the snapshot ===== */
 const _nrBR=newRound;newRound=function(){if(S.mode==6&&net.role!='guest')brShuffle();return _nrBR.apply(this,arguments)};
-const _snapBR=snap;snap=function(){const o=_snapBR();if(S.mode==6)o.bo=BRO.join();return o};
-const _applySnapBR=applySnap;applySnap=function(m){if(m&&m.bo)brApply(m.bo);return _applySnapBR(m)};
