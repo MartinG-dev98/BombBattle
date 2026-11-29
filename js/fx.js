@@ -52,8 +52,6 @@ S.fx=(()=>{try{const v=LS.get('bbSet',{}).fx;return[0,1,2].includes(v)?v:0}catch
 let fxAuto=0,fxAcc=0,fxN=0;
 function fxApply(){LOWFX=S.fx==2||(S.fx==0&&fxAuto)?1:0;document.body.classList.toggle('lofx',!!LOWFX)}
 fxApply();
-
-const _tgUIC=tgUI;tgUI=function(){_tgUIC();const b=$('fxb');if(b)b.textContent='Visual effects: '+['Auto','High','Low'][S.fx]+(S.fx==0&&fxAuto?' (low now)':'')};
 /* auto mode: if the game keeps running below ~40 fps during play, switch to low effects */
 function fxWatch(dt){if(S.fx!=0||fxAuto||st!='play'||!(dt>0))return;fxAcc+=dt;fxN++;if(fxAcc>=3){if(fxAcc/fxN>1/40){fxAuto=1;fxApply();if(typeof toast=='function')toast('Visual effects lowered to keep the game smooth')}fxAcc=0;fxN=0}}
 const _burstC=burst;burst=function(x,y,col,n){return _burstC(x,y,col,LOWFX?Math.ceil(n/2):n)};
