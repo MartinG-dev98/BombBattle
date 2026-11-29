@@ -430,9 +430,7 @@ const _topWarnC=topWarn;topWarn=function(){_topWarnC();topTele()};
 const _spawnWaveC=spawnWave;spawnWave=function(){_spawnWaveC();if(NPL>2&&S.mode==5&&wv>=2&&wv<WL().length){const P=menc().pool,[x,y]=spots()[(wv*3)%8];if(G[y][x]!=1&&!ws.some(w=>w.x==x&&w.y==y))warn(x,y,P[R()*P.length|0],1.8)}};
 
 /* ---------- online: monster actions + effect list ride along with each snapshot ---------- */
-const _snapC=snap;snap=function(){const o=_snapC();
- o.ea=en.map(e=>e.ac||e.shr>0||e.t=='m'?[e.ac?ACN.indexOf(e.ac.k):-1,e.ac?e.ac.p:0,e.ac?f2(e.ac.t):0,e.ac?f2(e.ac.d):1,e.ac?f2(e.ac.tx):0,e.ac?f2(e.ac.ty):0,e.ac?f2(e.ac.x0):0,e.ac?f2(e.ac.y0):0,e.ac?e.ac.dx:0,e.ac?e.ac.dy:0,e.ac?e.ac.n:0,e.ac?e.ac.tid:0,f2(e.shr||0),f2(e.life||0)]:0);
- o.ex=EX.map(f=>[f.k,f2(f.x),f2(f.y),f2(f.t),f2(f.ml),f2(f.a||0),f2(f.b||0),f.c||'',f.lx==null?-1:f.lx,f.ly==null?-1:f.ly]);o.aw=en.map(e=>e.aw>0?f2(e.aw):0);return o};
+
 const _applySnapC=applySnap;applySnap=function(m){const q0=net.sqr;_applySnapC(m);if(net.sqr!==m.q||q0===m.q)return;
  const ea=m.ea||[],aw=m.aw||[];en.forEach((e,i)=>{const a=ea[i];e.aw=aw[i]||0;if(!a){e.ac=null;e.shr=0;e.life=0;return}e.shr=a[12];e.life=a[13]||undefined;
   if(a[0]<0){e.ac=null;return}const k=ACN[a[0]];e.ac=Object.assign(e.ac&&e.ac.k==k?e.ac:{},{k,p:a[1],t:a[2],d:a[3],tx:a[4],ty:a[5],x0:a[6],y0:a[7],dx:a[8],dy:a[9],n:a[10],tid:a[11]})});
