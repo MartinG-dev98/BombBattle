@@ -140,6 +140,10 @@ function applySnap(m){if(m.q<=net.sqr)return;net.sqr=m.q;const nr=m.rd!=net.grd;
  for(const a of m.eb||[])_burst(a[0],a[1],a[2],LOWFX?Math.ceil(a[3]/2):a[3]);
  for(const a of m.dm||[])dmgNum(a[0],a[1],a[2],a[3]);
  for(const f of m.fx||[]){f._s=1;if(!LOWFX||fxl.length<140)fxl.push(f)}}
+const _applySnapC=applySnap;applySnap=function(m){const q0=net.sqr;_applySnapC(m);if(net.sqr!==m.q||q0===m.q)return;
+ const ea=m.ea||[],aw=m.aw||[];en.forEach((e,i)=>{const a=ea[i];e.aw=aw[i]||0;if(!a){e.ac=null;e.shr=0;e.life=0;return}e.shr=a[12];e.life=a[13]||undefined;
+  if(a[0]<0){e.ac=null;return}const k=ACN[a[0]];e.ac=Object.assign(e.ac&&e.ac.k==k?e.ac:{},{k,p:a[1],t:a[2],d:a[3],tx:a[4],ty:a[5],x0:a[6],y0:a[7],dx:a[8],dy:a[9],n:a[10],tid:a[11]})});
+ EX=(m.ex||[]).map(a=>({k:a[0],x:a[1],y:a[2],t:a[3],ml:a[4],a:a[5],b:a[6],c:a[7]||undefined,lx:a[8]<0?undefined:a[8],ly:a[9]<0?undefined:a[9]}))};
 /* guest helpers: fill a grid from its digit string in place; reuse list objects between snapshots */
 function gridIn(A,s){if(!A||A.length!=H||!A[0]||A[0].length!=W||s.length!=W*H)return Array.from({length:H},(_,y)=>Array.from(s.slice(y*W,y*W+W),Number));
  for(let y=0,i=0;y<H;y++){const r=A[y];for(let x=0;x<W;x++,i++){const v=s.charCodeAt(i)-48;if(r[x]!==v)r[x]=v}}return A}
