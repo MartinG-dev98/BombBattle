@@ -10,7 +10,7 @@
  * instead of the copy they cached last week.
  */
 
-const CACHE_VERSION = 'bombbattle-v7.8';
+const CACHE_VERSION = 'bombbattle-v7.9';
 const CACHE_NAME = CACHE_VERSION;
 
 const PRECACHE = [
