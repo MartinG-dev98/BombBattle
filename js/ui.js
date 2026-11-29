@@ -31,6 +31,7 @@ function sel(){const solo=!net.role&&S.np==1,npn=curNP();document.querySelectorA
 cards($('mc'),MAPS,'map',m=>`linear-gradient(135deg,${m.f},${m.w} 50%,${m.a})`);cards($('gc'),MODES,'mode');
 /* [b2 · 450-452] */
 function tgUI(){$('rmb').textContent='Random map each round: '+(S.rm?'On':'Off');$('bob').textContent='Match: Best of '+S.bo;$('shb').textContent='Screen shake: '+(S.shake?'On':'Off');$('mub').textContent='Sound: '+(S.mute?'Muted':'On');$('mub').classList.toggle('off',!!S.mute);$('mv').value=Math.round(S.mv*100);$('sv').value=Math.round(S.sv*100)}
+const _tgUIC=tgUI;tgUI=function(){_tgUIC();const b=$('fxb');if(b)b.textContent='Visual effects: '+['Auto','High','Low'][S.fx]+(S.fx==0&&fxAuto?' (low now)':'')};
 function tg(k){if(k=='bo')S.bo=S.bo==3?5:3;else if(k=='rm')S.rm^=1;else if(k=='mute'){S.mute^=1;applyVol()}else S.shake^=1;saveS();tgUI();sel();SFX.click()}
 const _tgC=tg;tg=function(k){if(k=='fx'){S.fx=(S.fx+1)%3;fxAuto=0;fxApply();saveS();tgUI();SFX.click();return}_tgC(k)};
 $('mv').oninput=e=>{S.mv=e.target.value/100;applyVol();saveS()};$('sv').oninput=e=>{S.sv=e.target.value/100;applyVol();saveS();SFX.click()};tgUI();
