@@ -29,4 +29,5 @@ coreLoadSettings();
 coreInit1();
 mapInit1();
 mapInit2();
+uiInit1();
 
