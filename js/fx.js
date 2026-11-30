@@ -57,6 +57,5 @@ function fxWatch(dt){if(S.fx!=0||fxAuto||st!='play'||!(dt>0))return;fxAcc+=dt;fx
 const _burstC=burst;burst=function(x,y,col,n){return _burstC(x,y,col,LOWFX?Math.ceil(n/2):n)};
 const _fxLocalC=fxLocal;fxLocal=function(o){if(LOWFX&&(fxl.length>140||R()<.5))return;_fxLocalC(o)};
 const _partsC=parts;parts=function(dt){_partsC(dt);const cap=LOWFX?160:360;if(pts.length>cap)pts.splice(0,pts.length-cap);if(LOWFX&&fxl.length>200)fxl.splice(0,fxl.length-200)};
-const _drawC=draw;draw=function(){fxWatch(fdt);_drawC()};
 /* [b9 · 2290-2290] */
 const _drawFXMR=drawFX;drawFX=function(){_drawFXMR();mrDraw()};
