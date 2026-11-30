@@ -106,7 +106,7 @@ function bomb(x2,x,y,r,glow,blink){x2.save();x2.shadowColor=glow;x2.shadowBlur=b
 /* [b3 · 1042-1042] */
 let backTo='';function setBack(){const b=backTo;backTo='';if(b=='pause'){show('pause',1);st='pause'}else show('main')}
 /* [b3 · 1055-1055] */
-cards($('mc'),MAPS,'map',m=>`linear-gradient(135deg,${m.f},${m.w} 50%,${m.a})`);cards($('gc'),MODES,'mode');sel();
+function uiInit1(){cards($('mc'),MAPS,'map',m=>`linear-gradient(135deg,${m.f},${m.w} 50%,${m.a})`);cards($('gc'),MODES,'mode');sel();}
 
 /* [b3 · 1153-1161] */
 /* ---------- HEALTH BARS ---------- */
