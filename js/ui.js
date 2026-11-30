@@ -95,6 +95,7 @@ function draw(){const m=MAPS[CM];smooth();c.save();c.fillStyle=m.bg;c.fillRect(0
  else if(st=='play'&&cdn>0)banner('GO!','','#7dffb0');
  else if(st=='pause'&&net.role=='guest')banner('PAUSED','The host paused the game','#ffd23f');
  else if(st=='over'&&S.mode<5&&!pl[1].off)banner(winner>=0?pl[winner].n+' WINS THE ROUND!':'DRAW!',winner>=0?'':'Nobody scores. Replaying...',winner>=0?pl[winner].c:'#fff')}
+const _drawC=draw;draw=function(){fxWatch(fdt);_drawC()};
 
 /* ---------- BOMB ---------- */
 /* [b3 · 920-920] */
